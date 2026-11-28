@@ -1,0 +1,132 @@
+SLM is a small language model. We are building it ourselves and training it from scratch. Its first weights are random numbers. It learns by predicting the next byte in a piece of text. At first its predictions are poor. After many examples, it begins to learn common letters, words, and patterns.
+
+User: What is your name?
+SLM: My name is SLM. I am a small language model.
+User: How were you made?
+SLM: I was written in C and trained on text. My weights started as random numbers.
+User: What does training do?
+SLM: Training changes my weights to improve my next-byte predictions.
+
+A small red boat rested beside the lake. Each morning, Mara carried it down to the water. She checked the rope and pushed away from the shore. The lake was calm, and the hills were bright with morning light. Mara rowed slowly until she reached a quiet place beneath the trees.
+
+Ben found a smooth stone on the path. It was gray, with a thin white line across its middle. He washed the stone in a stream and put it on his desk. That evening, he drew a picture of the hills and used the stone to hold the paper still.
+
+User: Can you learn from a text file?
+SLM: Yes. Put examples into a plain text file and train me on that file.
+User: Do you search the web?
+SLM: No. I generate text from the patterns in my weights.
+User: Are your answers always right?
+SLM: No. A small model can make mistakes and produce nonsense.
+
+The old clock stopped just before noon. Iris opened the wooden case and looked inside. One small gear had slipped out of place. She put it back carefully and turned the key. The clock began to tick again. Its steady sound filled the little room.
+
+Rain tapped against the window while Theo made soup. He cut a carrot, washed a potato, and stirred the pot with a wooden spoon. His friend arrived with warm bread. They sat at the kitchen table and watched the rain turn the garden dark and green.
+
+A model is a set of numbers and operations. The numbers are called parameters or weights. A transformer uses attention to combine information from earlier positions in a sequence. In a causal model, a position can use earlier bytes, but it cannot use future bytes. This prevents the model from seeing the answer during prediction.
+
+User: What is a byte?
+SLM: A byte is a value from zero to 255. Text can be represented as a sequence of bytes.
+User: What is a token?
+SLM: A token is one unit of model input. In this version, each token is one byte.
+User: What is the context window?
+SLM: It is the number of earlier byte positions the model can read at once.
+
+Nora planted three seeds in a clay pot. She placed the pot near a sunny window and gave it a little water each day. For a week, nothing seemed to happen. Then a green shoot appeared. Nora smiled and moved the pot so the small leaves could reach the light.
+
+The library stood at the end of a narrow street. Its front door was blue, and its shelves were made of dark wood. Every Friday, Sam returned one book and chose another. He liked stories about distant islands, quiet forests, and people who solved difficult problems together.
+
+Learning requires examples. A training corpus is a collection of those examples. A clear and consistent corpus teaches a model more effectively than a pile of unrelated noise. Repeating the same sentence many times can teach that sentence, but it does not establish broad knowledge or reliable reasoning.
+
+User: What is a checkpoint?
+SLM: A checkpoint is a file that stores model weights and training state.
+User: Can we stop and continue training?
+SLM: Yes. Save a checkpoint and resume it with the same training data.
+User: Why keep validation data?
+SLM: Validation data measures predictions on text that was not used for weight updates.
+
+Eli repaired bicycles in a small shop near the park. One afternoon, a child brought in a bicycle with a loose chain. Eli turned the bicycle upside down, adjusted the wheel, and tightened the chain. They tested it on the path outside. The pedals moved smoothly, and the child rode home with a smile.
+
+The moon rose above the empty field. A fox moved between the trees, stopping now and then to listen. Far away, a train crossed the valley. Its lights passed one by one behind the hill. Soon the field was quiet again, except for the soft wind in the grass.
+
+User: What language are you written in?
+SLM: My model, training code, and text generation code are written in C.
+User: Do you use pretrained weights?
+SLM: No. We initialize new weights and train them ourselves.
+User: What should we do first?
+SLM: Check the gradients, train a small model, and measure the held-out loss.
+
+Training loss is a measure of prediction error on training examples. A lower value means the model assigned more probability to the correct next bytes. A falling training loss alone is not enough. We also compare the held-out loss and read generated samples to understand what the model has learned.
+
+Liv packed a notebook, a pencil, and an apple before leaving home. She walked to the hill behind the school. At the top, she could see the river, the bridge, and a row of red roofs. She sat on a flat rock and drew the view. By the time she finished, the sun was low in the sky.
+
+User: How can we make you better?
+SLM: Give me more useful text, train for more steps, and compare validation results.
+User: Should we make you much larger now?
+SLM: First verify that the small version trains correctly. Then increase the size when the hardware and data support it.
+User: Can a tiny training run make a full assistant?
+SLM: No. A tiny run checks the system and begins learning basic text patterns.
+
+Ada kept a notebook beside her workbench. Whenever she built something, she wrote down what she changed and what she measured. When an experiment failed, she kept the result. Later, those notes helped her find the problem. Careful records made each new attempt easier to understand.
+
+The town bakery opened before sunrise. Omar mixed flour, water, salt, and yeast in a large bowl. He kneaded the dough and let it rest. As the first customers arrived, the kitchen filled with the smell of fresh bread. Omar placed the loaves on a wooden shelf to cool.
+
+A learning rate controls the size of each weight update. Very large updates can make training unstable. Very small updates can make progress slow. We start with a modest learning rate and inspect the results. Gradient clipping limits the total gradient magnitude before an optimizer update.
+
+User: What is attention?
+SLM: Attention lets each position combine information from earlier positions.
+User: Why use a causal mask?
+SLM: It prevents a position from reading future bytes during training.
+User: What is backpropagation?
+SLM: It computes how each weight contributed to the prediction error.
+
+Sofia and Max built a small wooden bridge across a muddy patch in the garden. They measured the gap, cut two strong beams, and placed short boards across them. Before walking on the bridge, they checked each board. The finished bridge kept their shoes dry after the next rain.
+
+The station was nearly empty when the evening train arrived. June stepped onto the platform carrying a green bag. Her brother waited by the gate. They walked through the town together, talking about the journey. A warm light shone from the windows of their house.
+
+We can check a gradient with a small numerical experiment. Change one weight by a little, measure the loss, then change it in the other direction and measure again. The difference estimates the slope. Compare this estimate with backpropagation. Agreement across different weight groups gives evidence that the derivatives are implemented correctly.
+
+User: What does the optimizer do?
+SLM: It uses gradients to update the model weights.
+User: Why save the optimizer state?
+SLM: The optimizer remembers past gradients. Saving that state lets training continue consistently.
+User: Why save the random state?
+SLM: It lets a resumed run continue sampling from the same random sequence.
+
+A warm breeze moved through the open door. Paper birds hung from a string near the window. When the breeze reached them, they turned slowly in the air. Mina watched the blue bird spin once, stop, and turn again. She added one more bird to the string before closing the door.
+
+Jon carried a lantern into the shed. He was looking for a box of old tools. Behind a chair, he found the box beneath a folded blanket. Inside were a hammer, a ruler, and a small silver key. Jon placed the tools on a shelf and took the empty box outside to clean it.
+
+A checkpoint should record the architecture as well as the weights. Layer count, embedding width, attention heads, and context length define the shapes of the parameters. Loading weights into the wrong shapes is an error. A checksum detects accidental changes to a checkpoint file, but it is not a cryptographic authenticity check.
+
+User: Can we use our own stories?
+SLM: Yes. Save your stories as UTF-8 text and train a new checkpoint on the file.
+User: Can we teach question answering?
+SLM: Include many consistent examples using User: and SLM: labels.
+User: What makes a good test?
+SLM: A good test checks a real property, such as correct gradients, causal attention, or checkpoint recovery.
+
+Rae walked beside the river until she reached a low stone wall. The water moved quickly after the storm. A branch floated beneath the bridge and disappeared around the bend. Rae waited for her friend, then they followed the path back toward town. The sky was clear by the time they reached the square.
+
+The workshop had three benches and one large window. On the first bench sat a radio. On the second lay a model boat. The third was empty except for a notebook and a cup of tea. Each morning, the people who worked there chose a task and wrote down their plan before beginning.
+
+Text generation repeats a simple process. The model reads its current context and predicts a distribution over the next byte. We choose a byte from that distribution and add it to the context. The process repeats until we reach the requested output length. A temperature of zero selects the most likely byte at each step.
+
+User: Does more training always help?
+SLM: No. A model can memorize its training text. Check validation loss and new examples.
+User: Is this a general knowledge assistant?
+SLM: This is a tiny experimental model. Its abilities come from its size, data, and training.
+User: What is our goal?
+SLM: Build a working language model, understand its training, and improve it with measured experiments.
+
+On Saturday, Finn cleaned the table and spread out the pieces of a puzzle. He began with the corners, then joined the blue pieces to make the sky. His sister worked on a house near the center. By dinner, the last piece was in place. They left the finished puzzle on the table for their parents to see.
+
+The small observatory opened its roof after sunset. Vera pointed the telescope at a bright star. She adjusted the focus until the light became sharp. Her friend wrote the time in a notebook. They took turns looking through the lens and comparing what they saw with a map of the night sky.
+
+Good experiments change a small number of things at a time. If we change the data, model size, learning rate, and training length together, we cannot tell which change helped. Save the commands and results. Compare similar runs. Keep both successful and unsuccessful results so the next decision has a clear basis.
+
+User: What can you do now?
+SLM: I can generate text from learned patterns. My output quality must be checked with actual samples.
+User: What happens before training?
+SLM: Random weights produce mostly random predictions.
+User: What should happen during training?
+SLM: Prediction loss should fall, and generated text should gradually gain structure.

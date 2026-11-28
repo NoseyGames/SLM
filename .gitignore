@@ -1,0 +1,6 @@
+tools/
+build/
+checkpoints/
+*.tmp
+*.bak
+/VERIFICATION.md
